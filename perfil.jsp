@@ -256,6 +256,15 @@ if (paramId != null && !paramId.isEmpty()) {
     </div>
     <% } %>
 
+<% if ("ADM".equals(usuarioPerfil) && !perfilId.equals(usuarioId)) { %>
+<section id="avaliacoesMembroADM" class="profile-card mt-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <div><h4 class="mb-1"><i class="bi bi-clipboard2-check"></i> Avaliações do membro</h4><small class="text-muted">Visível somente para ADM; o próprio membro não pode consultar esta seção.</small></div>
+    </div>
+    <div id="avaliacoesMembroLista"><p class="text-muted mb-0">Carregando avaliações...</p></div>
+</section>
+<% } %>
+
 </div>
 
 <div id="contribuicoesModal" class="custom-modal-overlay">
@@ -680,6 +689,9 @@ window.perfilId = <%= perfilId %>;
 window.usuarioPerfil = "<%= usuarioPerfil %>";
 </script>
 <script src="js/profile.js?v=20260923-photo"></script>
+<% if ("ADM".equals(usuarioPerfil) && !perfilId.equals(usuarioId)) { %>
+<script src="js/perfil-avaliacoes.js?v=20261214-1"></script>
+<% } %>
 
 </body>
 </html>
