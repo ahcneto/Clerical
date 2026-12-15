@@ -141,6 +141,7 @@ body.admin-menu-expanded .admin-sidebar-label { display: inline; }
     <ul>
         <% if ("ADM".equals(perfil)) { %><li><a href="painel-administrativo.jsp" title="Painel Administrativo"><i class="bi bi-speedometer2"></i><span class="admin-sidebar-label">Painel Administrativo</span></a></li><% } %>
         <% if ("ADM".equals(perfil) || "REP".equals(perfil) || "EXT".equals(perfil)) { %><li><a href="membros.jsp" title="Membros"><i class="bi bi-people"></i><span class="admin-sidebar-label">Membros</span></a></li><% } %>
+        <% if ("ADM".equals(perfil)) { %><li><a href="aprovar-cadastros.jsp" title="Cadastros para aprovação"><i class="bi bi-person-check"></i><span class="admin-sidebar-label">Aprovar cadastros</span></a></li><% } %>
         <% if ("ADM".equals(perfil) || "REP".equals(perfil) || "USR".equals(perfil) || "FIN".equals(perfil) || "EXT".equals(perfil)) { %><li><a href="encontros.jsp" title="Encontros"><i class="bi bi-calendar-event"></i><span class="admin-sidebar-label">Encontros</span></a></li><% } %>
         <% if ("ADM".equals(perfil) || "FIN".equals(perfil) || "REP".equals(perfil) || "EXT".equals(perfil)) { %><li><a href="contribuicoes.jsp" title="Contribui&#xE7;&#xF5;es"><i class="bi bi-cash"></i><span class="admin-sidebar-label">Contribui&#xE7;&#xF5;es</span></a></li><% } %>
         <% if ("ADM".equals(perfil) || "EXT".equals(perfil)) { %><li><a href="avaliacoes.jsp" title="Avalia&#xE7;&#xF5;es"><i class="bi bi-clipboard2-check"></i><span class="admin-sidebar-label">Avalia&#xE7;&#xF5;es</span></a></li><% } %>

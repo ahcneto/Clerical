@@ -36,6 +36,9 @@ Integer usuarioRegiaoId = (Integer) session.getAttribute("usuarioRegiaoId");
 
         <div class="d-flex flex-wrap gap-2">
             <% if ("ADM".equals(usuarioPerfil)) { %>
+            <a class="btn btn-outline-primary" href="aprovar-cadastros.jsp"><i class="bi bi-person-check"></i> Cadastros pendentes</a>
+            <% } %>
+            <% if ("ADM".equals(usuarioPerfil)) { %>
             <a class="btn btn-outline-secondary" href="grupos.jsp">
                 <i class="bi bi-diagram-3"></i> Gerenciar grupos
             </a>

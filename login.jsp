@@ -69,6 +69,11 @@ String erro = request.getParameter("erro");
 			Entrar
 		</button>
 
+            <div class="text-center mt-4">
+                <span class="text-muted">Ainda não é membro?</span>
+                <a class="d-block mt-1" href="cadastro-membro.jsp">Faça seu cadastro básico</a>
+            </div>
+
         </div>
 
     </div>
