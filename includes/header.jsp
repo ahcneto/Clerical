@@ -11,8 +11,8 @@ String tituloCabecalhoFixo = "Clerical";
 <script>window.usuarioCatalogoPerfil="<%= perfil %>";window.usuarioCatalogoGrupo=<%= grupoCabecalhoId==null?"null":grupoCabecalhoId.toString() %>;</script>
 
 <style>
-body { padding-left: 4.25rem; transition: padding-left .2s ease; }
-body.admin-menu-expanded { padding-left: 15rem; }
+body { padding-left: <%= "USR".equals(perfil) ? "0" : "4.25rem" %>; transition: padding-left .2s ease; }
+body.admin-menu-expanded { padding-left: <%= "USR".equals(perfil) ? "0" : "15rem" %>; }
 .admin-sidebar { position: fixed; z-index: 1040; left: 0; top: 72px; bottom: 0; width: 4.25rem; overflow: auto hidden; background: #fff; border-right: 1px solid #e2e8f0; box-shadow: 4px 0 12px rgba(15,23,42,.06); transition: width .2s ease; }
 body.admin-menu-expanded .admin-sidebar { width: 15rem; }
 .admin-sidebar-toggle { width: 100%; border: 0; background: transparent; padding: 1rem; text-align: center; color: #475569; }
@@ -58,7 +58,7 @@ body.admin-menu-expanded .admin-sidebar-label { display: inline; }
             <i class="bi bi-bank"></i> <%= tituloCabecalhoFixo %>
         </a>
 
-        <% if ("ADM".equals(perfil) || "REP".equals(perfil) || "USR".equals(perfil) || "FIN".equals(perfil) || "EXT".equals(perfil)) { %>
+        <% if ("ADM".equals(perfil) || "REP".equals(perfil) || "FIN".equals(perfil) || "EXT".equals(perfil)) { %>
         <button id="adminMenuMobileToggle" class="admin-mobile-toggle btn btn-outline-secondary me-2" type="button" onclick="toggleAdminMenu()" aria-label="Abrir menu administrativo" aria-controls="adminSidebar" aria-expanded="false" title="Menu administrativo">
             <i class="bi bi-layout-sidebar-inset"></i>
         </button>
@@ -136,6 +136,7 @@ body.admin-menu-expanded .admin-sidebar-label { display: inline; }
         </div>
     </div>
 </nav>
+<% if (!"USR".equals(perfil)) { %>
 <aside id="adminSidebar" class="admin-sidebar" aria-label="Menu administrativo">
     <button class="admin-sidebar-toggle" type="button" onclick="toggleAdminMenu()" aria-label="Expandir ou recolher menu administrativo" title="Expandir ou recolher menu"><i class="bi bi-layout-sidebar-inset"></i><span class="admin-sidebar-label ms-2">Menu administrativo</span></button>
     <ul>
@@ -155,6 +156,7 @@ body.admin-menu-expanded .admin-sidebar-label { display: inline; }
 </aside>
 <button class="admin-menu-backdrop" type="button" onclick="closeAdminMenu()" aria-label="Fechar menu administrativo"></button>
 <script>function toggleAdminMenu(){if(window.matchMedia("(max-width: 991px)").matches){var aberto=document.body.classList.toggle("admin-menu-mobile-open");var botao=document.getElementById("adminMenuMobileToggle");if(botao){botao.setAttribute("aria-expanded",aberto?"true":"false");botao.setAttribute("aria-label",aberto?"Fechar menu administrativo":"Abrir menu administrativo");}return;}var aberto=document.body.classList.toggle("admin-menu-expanded");try{localStorage.setItem("adminMenuExpanded",aberto?"1":"0");}catch(e){}}function closeAdminMenu(){document.body.classList.remove("admin-menu-mobile-open");var botao=document.getElementById("adminMenuMobileToggle");if(botao){botao.setAttribute("aria-expanded","false");botao.setAttribute("aria-label","Abrir menu administrativo");}}document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAdminMenu();});(function(){try{if(localStorage.getItem("adminMenuExpanded")==="1")document.body.classList.add("admin-menu-expanded");}catch(e){}})();</script>
+<% } %>
 <script>
 (function(){try{var contexto='<%= request.getContextPath() %>',caminho=location.pathname;if(contexto&&caminho.indexOf(contexto+'/')===0)caminho=caminho.substring(contexto.length+1);else caminho=caminho.replace(/^\/+/, '');if(!/\.(jsp|html)$/i.test(caminho))return;var dados='pagina='+encodeURIComponent(caminho)+'&titulo='+encodeURIComponent(document.title||'');fetch(contexto+'/registrarAcesso.jsp',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:dados,credentials:'same-origin',keepalive:true}).catch(function(){});}catch(e){}})();
 </script>
